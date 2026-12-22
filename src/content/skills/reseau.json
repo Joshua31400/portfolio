@@ -1,0 +1,16 @@
+{
+  "order": 3,
+  "title": "Réseau et sécurité",
+  "titleEn": "Network and security",
+  "items": [
+    "Cisco",
+    "VLAN",
+    "Routage",
+    "ACL",
+    "LACP",
+    "OPNsense",
+    "pfSense",
+    "OpenVPN",
+    "DMZ"
+  ]
+}

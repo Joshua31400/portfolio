@@ -1,0 +1,6 @@
+---
+// Met en bleu, blanc, rouge les mentions de la DSI-RH dans un texte.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(DSI-RH)/);
+---
+{parts.map((p, i) => i % 2 === 0 ? p : <span class="fr"><span class="fr-b">DSI</span><span class="fr-w">-</span><span class="fr-r">RH</span></span>)}

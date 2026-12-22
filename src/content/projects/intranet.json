@@ -1,0 +1,16 @@
+{
+  "order": 3,
+  "title": "Intranet cloud privé",
+  "titleEn": "Private cloud intranet",
+  "summary": {
+    "fr": "Mon premier projet d'infrastructure, réalisé seul en première année : partage de fichiers et annuaire sur deux VM Debian.",
+    "en": "My first infrastructure project, built solo in first year: file sharing and a directory on two Debian VMs."
+  },
+  "tags": [
+    "Debian",
+    "Nextcloud",
+    "OpenLDAP",
+    "NGINX"
+  ],
+  "github": "https://github.com/Joshua31400/Infrastructure-Intranet"
+}

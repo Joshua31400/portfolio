@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+import vpn from '../assets/alc/config_firewall_vpn_siege.png';
+import ad from '../assets/alc/USER_UNITE_ORGANISATION.png';
+import gpo from '../assets/alc/gpo_wallpaper.png';
+import drive from '../assets/alc/GPO_MAPPAGE_LECTEUR.png';
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].alc;
+const shots = [vpn, ad, gpo, drive];
+---
+<div class="morning">
+  <h3 id="morning-title">{t.demoTitle}</h3>
+  <div class="morning-grid">
+    <div class="steps" role="tablist" aria-labelledby="morning-title" aria-orientation="vertical">
+      {t.steps.map((s, i) => (
+        <button role="tab" id={`tab-${i}`} aria-controls={`shot-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <b>{s.title}</b><span>{s.text}</span>
+        </button>
+      ))}
+    </div>
+    <div class="shots">
+      {t.steps.map((s, i) => (
+        <div role="tabpanel" id={`shot-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+          <Image src={shots[i]} alt={s.alt} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

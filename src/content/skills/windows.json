@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "title": "Windows Server",
+  "titleEn": "Windows Server",
+  "items": [
+    "AD DS",
+    "GPO",
+    "DNS",
+    "DHCP",
+    "WSUS",
+    "WDS",
+    "Permissions NTFS"
+  ]
+}

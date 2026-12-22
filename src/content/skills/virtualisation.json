@@ -1,0 +1,13 @@
+{
+  "order": 4,
+  "title": "Virtualisation et stockage",
+  "titleEn": "Virtualisation and storage",
+  "items": [
+    "ESXi",
+    "vCenter",
+    "VMware Workstation",
+    "Synology DSM",
+    "iSCSI",
+    "RAID"
+  ]
+}

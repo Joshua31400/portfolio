@@ -1,0 +1,16 @@
+{
+  "order": 4,
+  "title": "Le Gourmand",
+  "titleEn": "Le Gourmand",
+  "summary": {
+    "fr": "Une application web de recettes, créée avec Pedro Martins. J'ai monté seul toute l'infrastructure, en conteneurs.",
+    "en": "A recipe web app created with Pedro Martins. I built the entire container infrastructure on my own."
+  },
+  "tags": [
+    "Docker",
+    "API",
+    "SQL"
+  ],
+  "github": "https://github.com/Joshua31400/le_gourmand",
+  "image": "/uploads/le-gourmand.webp"
+}

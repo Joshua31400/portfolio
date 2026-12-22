@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import DotEdge from './DotEdge.astro';
+import Firewall from './Firewall.astro';
+import Missing from './Missing.astro';
+import Morning from './Morning.astro';
+import Tricolor from './Tricolor.astro';
+import { ui, type Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+import caserne from '../assets/caserne.webp';
+import caserneMobile from '../assets/caserne-mobile.webp';
+import dsirh from '../assets/dsirh.png';
+import grafana from '../assets/alc/dashboard_detail_reseau.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const projects = (await getCollection('projects')).sort(byOrder);
+const skills = (await getCollection('skills')).sort(byOrder);
+const journey = (await getCollection('journey')).sort(byOrder);
+const word: Record<string, string> = lang === 'en' ? { Routage: 'Routing', 'Permissions NTFS': 'NTFS permissions' } : {};
+const repo = 'https://github.com/Joshua31400/';
+---
+<Base lang={lang}>
+  <header class="nav" data-tone="light">
+    <a class="nav-name" href="#top">Joshua Budgen</a>
+    <nav>
+      <a href="#projects">{t.nav.projects}</a>
+      <a class="wide" href="#skills">{t.nav.skills}</a>
+      <a class="wide" href="#journey">{t.nav.journey}</a>
+      <a href="#contact">{t.nav.contact}</a>
+    </nav>
+    <a class="nav-lang" href={lang === 'fr' ? '/en/' : '/'} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.other}>{lang === 'fr' ? 'EN' : 'FR'}</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-tone="light">
+      <div class="hero-text over">
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <p class="actions">
+          <a class="btn" href="#projects">{t.hero.projects}</a>
+          {profile.cv ? <a class="btn quiet" href={profile.cv} download>{t.hero.cv}</a> : <Missing>CV à jour</Missing>}
+        </p>
+      </div>
+      <div class="slot hero-slot" data-scene="network"></div>
+    </section>
+
+    <section class="now" data-tone="light">
+      <div class="now-text over">
+        <h2>{t.now.title}</h2>
+        <p class="big"><Tricolor text={t.now.p1} /></p>
+        <p>{t.now.p2}</p>
+        <div class="portrait">
+          {profile.photo
+            ? <img src={profile.photo} alt={t.now.portraitAlt} loading="lazy" />
+            : <span class="portrait-empty" aria-hidden="true"></span>}
+          <Missing>photo</Missing>
+        </div>
+      </div>
+      <div class="now-logo">
+        <div class="slot logo-slot" data-scene="dsirh" data-src={dsirh.src} role="img" aria-label={t.now.logoAlt}></div>
+        <p class="over">{t.now.logoName}</p>
+      </div>
+      <figure class="postcard over">
+        <picture>
+          <source media="(max-width: 860px)" srcset={caserneMobile.src} width={caserneMobile.width} height={caserneMobile.height} />
+          <img src={caserne.src} width={caserne.width} height={caserne.height} alt={t.now.photoAlt} loading="lazy" />
+        </picture>
+        <figcaption>{t.now.caption}</figcaption>
+      </figure>
+    </section>
+
+    <div id="projects"></div>
+    <section class="spark" data-tone="spark">
+      <DotEdge id="edge-spark" />
+      <div class="slot parking-slot" data-scene="parking"></div>
+      <div class="split over">
+        <h2><span class="brand">{t.spark.name}</span> {t.spark.title}</h2>
+        <div>
+          <p class="big">{t.spark.p1}</p>
+          <p>{t.spark.p2}</p>
+        </div>
+      </div>
+      <div class="over"><Firewall lang={lang} /></div>
+      <div class="credit over">
+        <p>{t.spark.team}</p>
+        <p class="actions"><a class="btn" href="/uploads/spark-infrastructure.pdf">{t.spark.pdf}</a><a href={`${repo}Infrastructure-IOT`}>{t.spark.link}</a></p>
+      </div>
+    </section>
+
+    <section class="alc" data-tone="alc">
+      <DotEdge id="edge-alc" />
+      <div class="alc-head">
+        <div class="over">
+          <h2><span class="brand">{t.alc.name}</span> {t.alc.title}</h2>
+          <p class="big">{t.alc.p1}</p>
+        </div>
+        <div class="slot house-slot" data-scene="house"></div>
+      </div>
+      <dl class="facts over">
+        {t.alc.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+      <div class="over"><Morning lang={lang} /></div>
+      <div class="watch over">
+        <Image src={grafana} alt={t.alc.watchAlt} loading="lazy" />
+        <div>
+          <h3>{t.alc.watchTitle}</h3>
+          <p>{t.alc.watch}</p>
+          <div class="actions"><a class="btn" href="/uploads/a-la-casa-infrastructure.pdf">{t.alc.pdf}</a><a href={`${repo}Infrastructure-Dev-Immobilier`}>{t.alc.link}</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="others" data-tone="light">
+      <DotEdge id="edge-white" />
+      <h2 class="over">{t.projects.title}</h2>
+      <ul class="over">
+        {projects.map(({ data: p }) => (
+          <li>
+            <h3>{lang === 'en' && p.titleEn ? p.titleEn : p.title}</h3>
+            <div>
+              <p>{p.summary[lang]}</p>
+              <p class="tags">{p.tags.join(', ')}</p>
+              {p.image && <img src={p.image} alt="" loading="lazy" />}
+            </div>
+            <p class="links">
+              {p.github && <a href={p.github}>{t.projects.github}</a>}
+              {p.pdf && <a href={p.pdf}>{t.projects.pdf}</a>}
+              {p.pdfExpected && !p.pdf && <Missing>PDF</Missing>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="skills" id="skills" data-tone="light">
+      <h2 class="over">{t.skills.title}</h2>
+      <dl class="over">
+        {skills.map(({ data: s }) => (
+          <div><dt>{lang === 'en' && s.titleEn ? s.titleEn : s.title}</dt><dd>{s.items.map((i) => <span>{word[i] ?? i}</span>)}</dd></div>
+        ))}
+      </dl>
+      <p class="over">{t.skills.note}</p>
+    </section>
+
+    <section class="journey" id="journey" data-tone="light">
+      <h2 class="over">{t.journey.title}</h2>
+      <ol class="over">
+        {journey.map(({ data: j }) => (
+          <li>
+            <p class="when">{j.period[lang]}</p>
+            <div><h3><Tricolor text={j.place} /></h3><p>{j.role[lang]}</p></div>
+            <p>{j.detail[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" data-tone="light">
+      <div class="slot link-slot" data-scene="link"></div>
+      <h2 class="over">{t.contact.title}</h2>
+      <p class="actions over">
+        {profile.email ? <a class="btn" href={`mailto:${profile.email}`}>{t.contact.email}</a> : <Missing>adresse mail publique</Missing>}
+        <a class:list={['btn', { quiet: profile.email }]} href={profile.linkedin}>{t.contact.linkedin}</a>
+        <a class="btn quiet" href={profile.github}>{t.contact.github}</a>
+        {profile.cv && <a class="btn quiet" href={profile.cv} download>{t.contact.cv}</a>}
+      </p>
+    </section>
+  </main>
+
+  <footer class="over">
+    <p>© {new Date().getFullYear()} Joshua Budgen</p>
+  </footer>
+</Base>

@@ -1,0 +1,17 @@
+---
+// Bord tramé : la couleur de la section arrive par des points de plus en plus gros.
+interface Props { id: string }
+const { id } = Astro.props;
+const cell = 14;
+const radii = [1.2, 2.2, 3.3, 4.5, 5.8, 7.2, 8.8];
+---
+<svg class="dot-edge" aria-hidden="true" width="100%" height={cell * radii.length}>
+  <defs>
+    {radii.map((r, i) => (
+      <pattern id={`${id}-${i}`} width={cell} height={cell} x={i % 2 ? cell / 2 : 0} y={i * cell} patternUnits="userSpaceOnUse">
+        <circle cx={cell / 2} cy={cell / 2} r={r} fill="currentColor" />
+      </pattern>
+    ))}
+  </defs>
+  {radii.map((_, i) => <rect x="0" y={i * cell} width="100%" height={cell + 0.5} fill={`url(#${id}-${i})`} />)}
+</svg>

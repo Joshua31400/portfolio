@@ -1,0 +1,49 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].spark;
+const sources = [
+  { id: 'iot', ip: '192.168.10.10' },
+  { id: 'admin', ip: '192.168.20.10' },
+  { id: 'office', ip: '192.168.30.10' },
+] as const;
+const dests = [
+  { id: 'mqtt', ip: '10.0.0.20', port: 8883 },
+  { id: 'grafana', ip: '10.0.0.30', port: 3000 },
+  { id: 'influx', ip: '10.0.0.40', port: 8086 },
+  { id: 'ldap', ip: '10.0.0.10', port: 636 },
+  { id: 'wan', ip: '1.1.1.1', port: 443 },
+] as const;
+const text = { pass: t.pass, block: t.block, rule: t.rule, why: t.why };
+---
+<div class="fw" data-firewall data-text={JSON.stringify(text)}>
+  <h3>{t.demoTitle}</h3>
+  <p class="fw-help">{t.demoHelp}</p>
+  <div class="fw-board" data-board>
+    <fieldset>
+      <legend>{t.from}</legend>
+      {sources.map((s, i) => (
+        <label>
+          <input type="radio" name="src" value={s.id} data-ip={s.ip} checked={i === 0} />
+          <span>{t.sources[s.id]}</span><code>{s.ip}</code>
+        </label>
+      ))}
+    </fieldset>
+    <div class="fw-wall" data-wall aria-hidden="true"><span>{t.firewall}</span></div>
+    <fieldset>
+      <legend>{t.to}</legend>
+      {dests.map((d, i) => (
+        <label>
+          <input type="radio" name="dst" value={d.id} data-ip={d.ip} data-port={d.port} checked={i === 0} />
+          <span>{t.dests[d.id]}</span><code>:{d.port}</code>
+        </label>
+      ))}
+    </fieldset>
+    <i class="fw-packet" data-packet aria-hidden="true"></i>
+  </div>
+  <div class="fw-verdict" data-verdict aria-live="polite">
+    <strong data-title></strong>
+    <p data-why></p>
+    <p class="fw-log"><code data-log></code> <span data-rule></span></p>
+  </div>
+</div>

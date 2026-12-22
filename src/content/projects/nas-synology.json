@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "title": "NAS et sauvegarde",
+  "titleEn": "NAS and backup",
+  "summary": {
+    "fr": "Réalisé avec Tom : un NAS DSM virtualisé en RAID 6, relié à l'Active Directory. Le contrôleur de domaine y est sauvegardé, puis restauré sur une machine vide pour le prouver.",
+    "en": "Built with Tom: a virtualised DSM NAS in RAID 6, joined to Active Directory. The domain controller is backed up to it, then restored onto an empty machine to prove it works."
+  },
+  "tags": [
+    "Synology DSM",
+    "iSCSI",
+    "Veeam",
+    "S3"
+  ],
+  "pdf": "/uploads/nas-synology-documentation.pdf"
+}

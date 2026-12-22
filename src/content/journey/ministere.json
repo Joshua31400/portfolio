@@ -1,0 +1,10 @@
+{
+  "order": 1,
+  "period": { "fr": "Depuis septembre 2026", "en": "Since September 2026" },
+  "place": "Ministère des Armées, DSI-RH",
+  "role": { "fr": "Apprenti DevOps, à Tours", "en": "DevOps apprentice, in Tours" },
+  "detail": {
+    "fr": "Déploiement de VM et de machines physiques sous AlmaLinux, puis premier chantier Kubernetes. J'y ai aussi formé un stagiaire de Bac Pro CIEL pendant six semaines.",
+    "en": "Deploying VMs and physical machines on AlmaLinux, then a first Kubernetes project. I also trained a vocational-school intern for six weeks."
+  }
+}

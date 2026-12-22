@@ -1,0 +1,12 @@
+{
+  "order": 2,
+  "title": "Linux et services",
+  "titleEn": "Linux and services",
+  "items": [
+    "Debian",
+    "AlmaLinux",
+    "NGINX",
+    "LDAP",
+    "Nextcloud"
+  ]
+}

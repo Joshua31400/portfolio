@@ -1,0 +1,104 @@
+# Interface d'administration (Decap CMS). Chaque enregistrement crée un commit GitHub,
+# et Netlify republie le site automatiquement.
+backend:
+  name: github
+  repo: Joshua31400/portfolio # à adapter au nom du nouveau dépôt
+  branch: main
+
+local_backend: true # utilisé uniquement sur localhost, avec « npx decap-server »
+locale: fr
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Autres projets
+    label_singular: projet
+    folder: src/content/projects
+    create: true
+    extension: json
+    format: json
+    slug: '{{slug}}'
+    summary: '{{order}}. {{title}}'
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { name: order, label: Position dans la liste, widget: number, value_type: int, default: 10 }
+      - { name: title, label: Titre, widget: string }
+      - { name: titleEn, label: Titre en anglais, widget: string, required: false }
+      - name: summary
+        label: Description (deux phrases maximum)
+        widget: object
+        fields:
+          - { name: fr, label: Français, widget: text }
+          - { name: en, label: Anglais, widget: text }
+      - name: tags
+        label: Étiquettes (4 maximum)
+        widget: select
+        multiple: true
+        max: 4
+        options: [Active Directory, AlmaLinux, API, CI/CD, Cisco, Debian, Docker, GPO, iSCSI, Kubernetes, Nextcloud, NGINX, OpenLDAP, OPNsense, Permissions, pfSense, PowerShell, S3, SQL, Synology DSM, Veeam, VMware, WSUS]
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: github, label: Lien GitHub, widget: string, required: false }
+      - { name: pdf, label: Dossier PDF, widget: file, required: false }
+
+  - name: skills
+    label: Compétences
+    label_singular: groupe
+    folder: src/content/skills
+    create: true
+    extension: json
+    format: json
+    summary: '{{order}}. {{title}}'
+    editor: { preview: false }
+    fields:
+      - { name: order, label: Position, widget: number, value_type: int }
+      - { name: title, label: Nom du groupe, widget: string }
+      - { name: titleEn, label: Nom en anglais, widget: string, required: false }
+      - { name: items, label: 'Compétences, séparées par des virgules', widget: list }
+
+  - name: journey
+    label: Parcours
+    label_singular: étape
+    folder: src/content/journey
+    create: true
+    extension: json
+    format: json
+    identifier_field: place
+    summary: '{{order}}. {{place}}'
+    editor: { preview: false }
+    fields:
+      - { name: order, label: Position, widget: number, value_type: int }
+      - { name: place, label: Entreprise ou école, widget: string }
+      - name: period
+        label: Période
+        widget: object
+        fields:
+          - { name: fr, label: Français, widget: string }
+          - { name: en, label: Anglais, widget: string }
+      - name: role
+        label: Poste ou formation
+        widget: object
+        fields:
+          - { name: fr, label: Français, widget: string }
+          - { name: en, label: Anglais, widget: string }
+      - name: detail
+        label: Détail
+        widget: object
+        fields:
+          - { name: fr, label: Français, widget: text }
+          - { name: en, label: Anglais, widget: text }
+
+  - name: settings
+    label: Profil et CV
+    editor: { preview: false }
+    files:
+      - name: profile
+        label: Photo, CV et liens
+        file: src/data/profile.json
+        fields:
+          - { name: photo, label: Photo, widget: image, required: false }
+          - { name: cv, label: CV (PDF), widget: file, required: false }
+          - { name: email, label: Adresse mail publique, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: github, label: GitHub, widget: string }

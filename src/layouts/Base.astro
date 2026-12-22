@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
+import '@fontsource-variable/league-spartan';
+import '@fontsource/archivo-black';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const url = (l: Lang) => new URL(l === 'fr' ? '/' : '/en/', Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="fr" href={url('fr')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url(lang)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <canvas id="grains" aria-hidden="true"></canvas>
+    <slot />
+    <script>
+      import '../scripts/grains';
+      import '../scripts/nav';
+      import '../scripts/firewall';
+      import '../scripts/tabs';
+    </script>
+  </body>
+</html>

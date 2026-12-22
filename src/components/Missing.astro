@@ -1,0 +1,5 @@
+---
+// Visible uniquement en local (npm run dev) : signale un élément à fournir. Jamais publié.
+const show = import.meta.env.DEV;
+---
+{show && <span class="missing">À fournir : <slot /></span>}
